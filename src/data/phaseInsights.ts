@@ -4,6 +4,7 @@ export interface PhaseInsight {
   phaseKey: CyclePhase;
   title: string;
   subtitle: string;
+  shortDescription: string;
   emotions: string;
   nutrition: string;
   recommendations: string;
@@ -22,6 +23,7 @@ export const PHASE_INSIGHTS: Record<string, PhaseInsight> = {
     phaseKey: 'Phase1-Follicular',
     title: 'Prise d’élan',
     subtitle: '« Rien ne nous arrête ! »',
+    shortDescription: 'Notre énergie explose et notre confiance en soi aussi !',
     emotions:
       'Nous prenons notre élan pour la nouvelle vague. Notre énergie explose et notre confiance en soi aussi ! C’est le moment où on arrive à faire mille choses en même temps, mais la lenteur des autres peut nous rendre impatientes.',
     nutrition:
@@ -36,6 +38,7 @@ export const PHASE_INSIGHTS: Record<string, PhaseInsight> = {
     phaseKey: 'Phase2-Ovulation',
     title: 'Debout sur la planche',
     subtitle: '« Nous sommes radieuses. »',
+    shortDescription: 'Notre corps est dans son pic d’ovulation, nous sommes rayonnantes !',
     emotions:
       'Nous surfons sur la vague ! Notre corps est dans son pic d’ovulation. Nous sommes rayonnantes. Notre visage est harmonieux. Nous ressentons plus d\'empathie envers les autres.',
     nutrition:
@@ -50,6 +53,7 @@ export const PHASE_INSIGHTS: Record<string, PhaseInsight> = {
     phaseKey: 'Phase3-Luteal',
     title: 'Dans le tube de la vague',
     subtitle: '« Le jour s’est assombri. »',
+    shortDescription: 'Notre énergie diminue doucement et notre esprit devient plus clairvoyant.',
     emotions:
       'Le jour s’est assombri. Nous traversons une période inconfortable avec parfois des douleurs prémenstruelles. Notre énergie diminue doucement. Notre esprit est plus clairvoyant. Nous voyons les moindres failles et les imperfections qui nous entourent.',
     nutrition:
@@ -64,6 +68,7 @@ export const PHASE_INSIGHTS: Record<string, PhaseInsight> = {
     phaseKey: 'Phase4-Menstrual',
     title: 'Repos avant la prochaine vague',
     subtitle: '« Observer l’océan. »',
+    shortDescription: 'Nos émotions s’apaisent et notre corps se repose avant un nouveau cycle.',
     emotions:
       'Nos hormones sont au plus bas. Nos émotions sont stables et propices à l’apaisement. Notre corps demande beaucoup d’énergie avant de repartir sur un nouveau cycle.',
     nutrition:

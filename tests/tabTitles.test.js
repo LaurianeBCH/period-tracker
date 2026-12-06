@@ -155,3 +155,26 @@ test('CalendarLegend renders non-clickable legend below calendar on mobile and a
   assert.match(calCss, /\.mobileLegend\s*\{\s*display:\s*none;\s*\}/);
   assert.match(calCss, /\.desktopLegend\s*\{\s*display:\s*block;\s*\}/);
 });
+
+test('PhaseInsightsCard renders shortDescription for each phase with design tokens', () => {
+  const insightsTs = fs.readFileSync(
+    path.resolve('src/data/phaseInsights.ts'),
+    'utf-8'
+  );
+  const cardTsx = fs.readFileSync(
+    path.resolve('src/components/Calendar/PhaseInsightsCard.tsx'),
+    'utf-8'
+  );
+  const calCss = fs.readFileSync(
+    path.resolve('src/components/Calendar/Calendar.module.css'),
+    'utf-8'
+  );
+
+  const matches = insightsTs.match(/shortDescription:\s*'/g) || [];
+  assert.equal(matches.length, 4);
+  assert.match(cardTsx, /insight\.shortDescription/);
+  assert.match(
+    calCss,
+    /\.phaseShortDescription\s*\{[\s\S]*?font-size:\s*var\(--typo-body-default-size\)[\s\S]*?color:\s*var\(--text-dark-secondary\)/
+  );
+});

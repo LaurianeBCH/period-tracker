@@ -486,6 +486,17 @@
   pointer-events: none;
 }
 
+.phaseShortDescription {
+  width: 100%;
+  font-family: var(--font-family);
+  font-size: var(--typo-body-default-size);
+  font-weight: var(--typo-body-default-weight);
+  line-height: var(--typo-body-default-line-height);
+  color: var(--text-dark-secondary);
+  text-align: left;
+  margin: 0;
+}
+
 .moreButton {
   justify-content: space-between;
 }

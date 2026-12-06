@@ -325,6 +325,10 @@ export const PhaseInsightsCard: FC<PhaseInsightsCardProps> = ({
         </svg>
       </div>
 
+      {!isNeutral && (
+        <p className={styles.phaseShortDescription}>{insight.shortDescription}</p>
+      )}
+
       {/* Button Secondary Figma: "En savoir plus" with right chevron -> navigates to recommendations */}
       <Button
         type="button"
