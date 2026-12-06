@@ -207,7 +207,7 @@
 .calendarLegend {
   width: 100%;
   background-color: var(--background-level-2);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
   box-sizing: border-box;
   pointer-events: none;
