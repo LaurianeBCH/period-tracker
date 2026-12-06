@@ -120,3 +120,30 @@ test('extractPeriodBlocks counts exact declared days and MyCycleView renders hov
   assert.equal(computeCycleRegularity([21, 35, 22, 36]), 0);
   assert.match(cycleTsx, /computeCycleRegularity/);
 });
+
+test('HomeMonthlyCalendar renders non-clickable legend with design tokens while YearCalendarView does not', () => {
+  const homeCalTsx = fs.readFileSync(
+    path.resolve('src/components/Calendar/HomeMonthlyCalendar.tsx'),
+    'utf-8'
+  );
+  const yearCalTsx = fs.readFileSync(
+    path.resolve('src/components/Calendar/YearCalendarView.tsx'),
+    'utf-8'
+  );
+  const calCss = fs.readFileSync(
+    path.resolve('src/components/Calendar/Calendar.module.css'),
+    'utf-8'
+  );
+
+  assert.match(homeCalTsx, /calendarLegend/);
+  assert.match(homeCalTsx, /Prise d’élan/);
+  assert.match(homeCalTsx, /Ovulation/);
+  assert.match(homeCalTsx, /Dans le tube de la vague/);
+  assert.match(homeCalTsx, /Règles/);
+  assert.doesNotMatch(yearCalTsx, /calendarLegend/);
+
+  assert.match(
+    calCss,
+    /\.calendarLegend\s*\{[\s\S]*?background-color:\s*var\(--background-level-2\)[\s\S]*?pointer-events:\s*none;/
+  );
+});
