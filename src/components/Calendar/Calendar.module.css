@@ -196,19 +196,9 @@
   width: 100%;
 }
 
-.calendarGridSection {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
-  width: 100%;
-  min-width: 0;
-}
-
 .calendarLegend {
   width: 100%;
-  background-color: var(--background-level-2);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
+  padding: var(--spacing-lg) 0;
   box-sizing: border-box;
   pointer-events: none;
   user-select: none;
@@ -218,6 +208,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  align-content: center;
+  justify-content: center;
   gap: var(--spacing-sm);
   width: 100%;
 }
@@ -239,24 +231,6 @@
   line-height: var(--typo-body-sm-line-height);
   color: var(--text-dark-primary);
   white-space: nowrap;
-}
-
-.mobileLegend {
-  display: block;
-}
-
-.desktopLegend {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .mobileLegend {
-    display: none;
-  }
-
-  .desktopLegend {
-    display: block;
-  }
 }
 
 /* Défilement horizontal des mois */
@@ -399,14 +373,6 @@
    Carte des Phases du Cycle & Courbe ondulée
    ======================================================== */
 
-.insightsColumn {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
-  width: 100%;
-  min-width: 0;
-}
-
 .insightsCard {
   background-color: var(--background-level-2);
   border-radius: var(--radius-full);
@@ -422,14 +388,10 @@
 }
 
 @media (min-width: 1024px) {
-  .insightsColumn {
+  .insightsCard {
     max-width: 370px;
     position: sticky;
     top: 140px;
-  }
-
-  .insightsCard {
-    max-width: 370px;
   }
 }
 
@@ -492,7 +454,7 @@
   font-size: var(--typo-body-default-size);
   font-weight: var(--typo-body-default-weight);
   line-height: var(--typo-body-default-line-height);
-  color: var(--text-dark-secondary);
+  color: var(--text-dark-primary);
   text-align: left;
   margin: 0;
 }

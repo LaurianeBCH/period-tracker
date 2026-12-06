@@ -7,7 +7,7 @@ interface CalendarLegendProps {
 }
 
 export const CalendarLegend: FC<CalendarLegendProps> = ({ className = '' }) => (
-  <aside
+  <div
     className={`${styles.calendarLegend} ${className}`.trim()}
     aria-label="Légende des phases du cycle"
   >
@@ -29,5 +29,5 @@ export const CalendarLegend: FC<CalendarLegendProps> = ({ className = '' }) => (
         <span className={styles.legendLabel}>Règles</span>
       </div>
     </div>
-  </aside>
+  </div>
 );

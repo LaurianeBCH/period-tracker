@@ -2,6 +2,7 @@ import { FC, useState, useRef, useEffect } from 'react';
 import { PhaseInsight } from '../../data/phaseInsights';
 import { DayStatus } from '../../types/cycle';
 import { Badge, Button, WaterDropIcon } from '../atoms';
+import { CalendarLegend } from './CalendarLegend';
 import {
   CURVE_SEGMENTS,
   SEGMENT_ORDER,
@@ -135,6 +136,9 @@ export const PhaseInsightsCard: FC<PhaseInsightsCardProps> = ({
           </Badge>
         )}
       </div>
+
+      {/* Non-clickable cycle phases legend (Figma 4398:7527) */}
+      <CalendarLegend />
 
       {/* SVG Wave Curve Graph (Figma exact geometry: 4 segments, 3 solid separators, dynamic day marker, bottom badge row) */}
       <div className={styles.curveContainer}>

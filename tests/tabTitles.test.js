@@ -121,16 +121,19 @@ test('extractPeriodBlocks counts exact declared days and MyCycleView renders hov
   assert.match(cycleTsx, /computeCycleRegularity/);
 });
 
-test('CalendarLegend renders non-clickable legend below calendar on mobile and above PhaseInsightsCard on desktop, hidden in YearCalendarView', () => {
+test('CalendarLegend renders non-clickable legend inside PhaseInsightsCard with design tokens, hidden in YearCalendarView', () => {
   const legendTsx = fs.readFileSync(
     path.resolve('src/components/Calendar/CalendarLegend.tsx'),
+    'utf-8'
+  );
+  const cardTsx = fs.readFileSync(
+    path.resolve('src/components/Calendar/PhaseInsightsCard.tsx'),
     'utf-8'
   );
   const homeCalTsx = fs.readFileSync(
     path.resolve('src/components/Calendar/HomeMonthlyCalendar.tsx'),
     'utf-8'
   );
-  const appTsx = fs.readFileSync(path.resolve('src/App.tsx'), 'utf-8');
   const yearCalTsx = fs.readFileSync(
     path.resolve('src/components/Calendar/YearCalendarView.tsx'),
     'utf-8'
@@ -144,16 +147,15 @@ test('CalendarLegend renders non-clickable legend below calendar on mobile and a
   assert.match(legendTsx, /Ovulation/);
   assert.match(legendTsx, /Dans le tube de la vague/);
   assert.match(legendTsx, /Règles/);
-  assert.match(homeCalTsx, /<CalendarLegend className=\{styles\.mobileLegend\}/);
-  assert.match(appTsx, /<CalendarLegend className=\{styles\.desktopLegend\}/);
+  assert.match(cardTsx, /<CalendarLegend\s*\/>/);
+  assert.doesNotMatch(homeCalTsx, /CalendarLegend|calendarLegend/);
   assert.doesNotMatch(yearCalTsx, /CalendarLegend|calendarLegend/);
 
   assert.match(
     calCss,
-    /\.calendarLegend\s*\{[\s\S]*?background-color:\s*var\(--background-level-2\)[\s\S]*?pointer-events:\s*none;/
+    /\.calendarLegend\s*\{[\s\S]*?padding:\s*var\(--spacing-lg\)\s+0;[\s\S]*?pointer-events:\s*none;/
   );
-  assert.match(calCss, /\.mobileLegend\s*\{\s*display:\s*none;\s*\}/);
-  assert.match(calCss, /\.desktopLegend\s*\{\s*display:\s*block;\s*\}/);
+  assert.doesNotMatch(calCss, /mobileLegend|desktopLegend/);
 });
 
 test('PhaseInsightsCard renders shortDescription for each phase with design tokens', () => {
@@ -175,6 +177,6 @@ test('PhaseInsightsCard renders shortDescription for each phase with design toke
   assert.match(cardTsx, /insight\.shortDescription/);
   assert.match(
     calCss,
-    /\.phaseShortDescription\s*\{[\s\S]*?font-size:\s*var\(--typo-body-default-size\)[\s\S]*?color:\s*var\(--text-dark-secondary\)/
+    /\.phaseShortDescription\s*\{[\s\S]*?font-size:\s*var\(--typo-body-default-size\)[\s\S]*?color:\s*var\(--text-dark-primary\)/
   );
 });

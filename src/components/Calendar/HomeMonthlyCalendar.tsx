@@ -2,7 +2,6 @@ import { useState, useRef, useEffect, FC } from 'react';
 import { UserSettings, CycleLog } from '../../types/cycle';
 import { formatDateISO, getDayStatus } from '../../utils/cycleEngine';
 import { DayCell } from './DayCell';
-import { CalendarLegend } from './CalendarLegend';
 import { Button } from '../atoms';
 import styles from './Calendar.module.css';
 
@@ -265,80 +264,75 @@ export const HomeMonthlyCalendar: FC<HomeMonthlyCalendarProps> = ({
         </Button>
       </div>
 
-      {/* Horizontal slide container for months + Legend */}
-      <div className={styles.calendarGridSection}>
-        <div
-          ref={sliderRef}
-          className={styles.monthSlider}
-          onScroll={handleScroll}
-        >
-          {months.map((m) => {
-            const firstDay = new Date(m.year, m.month, 1);
-            let firstDayIndex = firstDay.getDay() - 1;
-            if (firstDayIndex === -1) firstDayIndex = 6;
+      {/* Horizontal slide container for months */}
+      <div
+        ref={sliderRef}
+        className={styles.monthSlider}
+        onScroll={handleScroll}
+      >
+        {months.map((m) => {
+          const firstDay = new Date(m.year, m.month, 1);
+          let firstDayIndex = firstDay.getDay() - 1;
+          if (firstDayIndex === -1) firstDayIndex = 6;
 
-            const daysInMonth = new Date(m.year, m.month + 1, 0).getDate();
-            const cells = [];
+          const daysInMonth = new Date(m.year, m.month + 1, 0).getDate();
+          const cells = [];
 
-            // Empty leading cells
-            for (let i = 0; i < firstDayIndex; i++) {
-              cells.push(<DayCell key={`empty-${m.year}-${m.month}-${i}`} />);
-            }
+          // Empty leading cells
+          for (let i = 0; i < firstDayIndex; i++) {
+            cells.push(<DayCell key={`empty-${m.year}-${m.month}-${i}`} />);
+          }
 
-            // Days
-            for (let d = 1; d <= daysInMonth; d++) {
-              const currentDate = new Date(m.year, m.month, d);
-              const dateStr = formatDateISO(currentDate);
-              const status = getDayStatus(dateStr, settings, effectiveDates);
+          // Days
+          for (let d = 1; d <= daysInMonth; d++) {
+            const currentDate = new Date(m.year, m.month, d);
+            const dateStr = formatDateISO(currentDate);
+            const status = getDayStatus(dateStr, settings, effectiveDates);
 
-              cells.push(
-                <DayCell
-                  key={dateStr}
-                  dayNumber={d}
-                  status={status}
-                  onClick={() => onSelectDate(dateStr)}
-                />
-              );
-            }
-
-            // Empty trailing cells to complete the 7-day row
-            const remainder = cells.length % 7;
-            if (remainder !== 0) {
-              const trailingCount = 7 - remainder;
-              for (let i = 0; i < trailingCount; i++) {
-                cells.push(<DayCell key={`trailing-${m.year}-${m.month}-${i}`} />);
-              }
-            }
-
-            const rawMonth = new Date(m.year, m.month, 1).toLocaleDateString('fr-FR', {
-              month: 'long',
-              year: 'numeric'
-            });
-            const slideMonthTitle =
-              rawMonth.charAt(0).toUpperCase() + rawMonth.slice(1);
-
-            return (
-              <div
-                key={`${m.year}-${m.month}`}
-                className={styles.monthSlide}
-                data-year-month={`${m.year}-${m.month}`}
-              >
-                <h2 className={styles.desktopMonthTitle}>{slideMonthTitle}</h2>
-                <div className={styles.weekdaysRow}>
-                  {WEEKDAYS.map((wd) => (
-                    <div key={wd} className={styles.weekdayCell}>
-                      {wd}
-                    </div>
-                  ))}
-                </div>
-                <div className={styles.daysGrid}>{cells}</div>
-              </div>
+            cells.push(
+              <DayCell
+                key={dateStr}
+                dayNumber={d}
+                status={status}
+                onClick={() => onSelectDate(dateStr)}
+              />
             );
-          })}
-        </div>
+          }
 
-        {/* Non-clickable cycle phases legend (mobile only, Figma 4398:7212), hidden in YearCalendarView */}
-        <CalendarLegend className={styles.mobileLegend} />
+          // Empty trailing cells to complete the 7-day row
+          const remainder = cells.length % 7;
+          if (remainder !== 0) {
+            const trailingCount = 7 - remainder;
+            for (let i = 0; i < trailingCount; i++) {
+              cells.push(<DayCell key={`trailing-${m.year}-${m.month}-${i}`} />);
+            }
+          }
+
+          const rawMonth = new Date(m.year, m.month, 1).toLocaleDateString('fr-FR', {
+            month: 'long',
+            year: 'numeric'
+          });
+          const slideMonthTitle =
+            rawMonth.charAt(0).toUpperCase() + rawMonth.slice(1);
+
+          return (
+            <div
+              key={`${m.year}-${m.month}`}
+              className={styles.monthSlide}
+              data-year-month={`${m.year}-${m.month}`}
+            >
+              <h2 className={styles.desktopMonthTitle}>{slideMonthTitle}</h2>
+              <div className={styles.weekdaysRow}>
+                {WEEKDAYS.map((wd) => (
+                  <div key={wd} className={styles.weekdayCell}>
+                    {wd}
+                  </div>
+                ))}
+              </div>
+              <div className={styles.daysGrid}>{cells}</div>
+            </div>
+          );
+        })}
       </div>
 
       {/* Action button to view full continuous calendar */}
