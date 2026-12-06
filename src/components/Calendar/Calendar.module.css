@@ -241,6 +241,24 @@
   white-space: nowrap;
 }
 
+.mobileLegend {
+  display: block;
+}
+
+.desktopLegend {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .mobileLegend {
+    display: none;
+  }
+
+  .desktopLegend {
+    display: block;
+  }
+}
+
 /* Défilement horizontal des mois */
 .monthSlider {
   position: relative;
@@ -381,6 +399,14 @@
    Carte des Phases du Cycle & Courbe ondulée
    ======================================================== */
 
+.insightsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: 100%;
+  min-width: 0;
+}
+
 .insightsCard {
   background-color: var(--background-level-2);
   border-radius: var(--radius-full);
@@ -396,10 +422,14 @@
 }
 
 @media (min-width: 1024px) {
-  .insightsCard {
+  .insightsColumn {
     max-width: 370px;
     position: sticky;
     top: 140px;
+  }
+
+  .insightsCard {
+    max-width: 370px;
   }
 }
 

@@ -2,7 +2,8 @@ import { useState, useRef, useEffect, FC } from 'react';
 import { UserSettings, CycleLog } from '../../types/cycle';
 import { formatDateISO, getDayStatus } from '../../utils/cycleEngine';
 import { DayCell } from './DayCell';
-import { Badge, Button, WaterDropIcon } from '../atoms';
+import { CalendarLegend } from './CalendarLegend';
+import { Button } from '../atoms';
 import styles from './Calendar.module.css';
 
 interface HomeMonthlyCalendarProps {
@@ -336,27 +337,8 @@ export const HomeMonthlyCalendar: FC<HomeMonthlyCalendarProps> = ({
           })}
         </div>
 
-        {/* Non-clickable cycle phases legend (Figma 4398:7212), hidden in YearCalendarView */}
-        <aside className={styles.calendarLegend} aria-label="Légende des phases du cycle">
-          <div className={styles.legendList}>
-            <div className={styles.legendItem}>
-              <Badge variant="phase1">1</Badge>
-              <span className={styles.legendLabel}>Prise d’élan</span>
-            </div>
-            <div className={styles.legendItem}>
-              <Badge variant="phase2">2</Badge>
-              <span className={styles.legendLabel}>Ovulation</span>
-            </div>
-            <div className={styles.legendItem}>
-              <Badge variant="phase3" className={styles.legendPhase3Badge}>3</Badge>
-              <span className={styles.legendLabel}>Dans le tube de la vague</span>
-            </div>
-            <div className={styles.legendItem}>
-              <WaterDropIcon size={14} color="var(--text-dark-primary)" />
-              <span className={styles.legendLabel}>Règles</span>
-            </div>
-          </div>
-        </aside>
+        {/* Non-clickable cycle phases legend (mobile only, Figma 4398:7212), hidden in YearCalendarView */}
+        <CalendarLegend className={styles.mobileLegend} />
       </div>
 
       {/* Action button to view full continuous calendar */}

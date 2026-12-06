@@ -27,6 +27,7 @@ import {
 import { getPhaseInsight } from './data/phaseInsights';
 import { NavigationHeader, TabBar, TabId } from './components/organisms';
 import { HomeMonthlyCalendar } from './components/Calendar/HomeMonthlyCalendar';
+import { CalendarLegend } from './components/Calendar/CalendarLegend';
 import { YearCalendarView } from './components/Calendar/YearCalendarView';
 import { PhaseInsightsCard } from './components/Calendar/PhaseInsightsCard';
 import { MyCycleView } from './components/MyCycle/MyCycleView';
@@ -228,15 +229,18 @@ export default function App() {
                 onViewFullCalendar={() => setCurrentView('full_calendar')}
               />
 
-              {/* V3 "Ma phase du moment" Card with wave curve graph */}
-              <PhaseInsightsCard
-                insight={todayInsight}
-                todayStatus={todayStatus}
-                onNavigateToRecommendations={() => {
-                  setActiveTab('recommendations');
-                  setCurrentView('home');
-                }}
-              />
+              {/* Right column on desktop: Legend above "Phase du moment" */}
+              <div className={styles.insightsColumn}>
+                <CalendarLegend className={styles.desktopLegend} />
+                <PhaseInsightsCard
+                  insight={todayInsight}
+                  todayStatus={todayStatus}
+                  onNavigateToRecommendations={() => {
+                    setActiveTab('recommendations');
+                    setCurrentView('home');
+                  }}
+                />
+              </div>
             </main>
           )}
 

@@ -121,11 +121,16 @@ test('extractPeriodBlocks counts exact declared days and MyCycleView renders hov
   assert.match(cycleTsx, /computeCycleRegularity/);
 });
 
-test('HomeMonthlyCalendar renders non-clickable legend with design tokens while YearCalendarView does not', () => {
+test('CalendarLegend renders non-clickable legend below calendar on mobile and above PhaseInsightsCard on desktop, hidden in YearCalendarView', () => {
+  const legendTsx = fs.readFileSync(
+    path.resolve('src/components/Calendar/CalendarLegend.tsx'),
+    'utf-8'
+  );
   const homeCalTsx = fs.readFileSync(
     path.resolve('src/components/Calendar/HomeMonthlyCalendar.tsx'),
     'utf-8'
   );
+  const appTsx = fs.readFileSync(path.resolve('src/App.tsx'), 'utf-8');
   const yearCalTsx = fs.readFileSync(
     path.resolve('src/components/Calendar/YearCalendarView.tsx'),
     'utf-8'
@@ -135,15 +140,18 @@ test('HomeMonthlyCalendar renders non-clickable legend with design tokens while 
     'utf-8'
   );
 
-  assert.match(homeCalTsx, /calendarLegend/);
-  assert.match(homeCalTsx, /Prise d’élan/);
-  assert.match(homeCalTsx, /Ovulation/);
-  assert.match(homeCalTsx, /Dans le tube de la vague/);
-  assert.match(homeCalTsx, /Règles/);
-  assert.doesNotMatch(yearCalTsx, /calendarLegend/);
+  assert.match(legendTsx, /Prise d’élan/);
+  assert.match(legendTsx, /Ovulation/);
+  assert.match(legendTsx, /Dans le tube de la vague/);
+  assert.match(legendTsx, /Règles/);
+  assert.match(homeCalTsx, /<CalendarLegend className=\{styles\.mobileLegend\}/);
+  assert.match(appTsx, /<CalendarLegend className=\{styles\.desktopLegend\}/);
+  assert.doesNotMatch(yearCalTsx, /CalendarLegend|calendarLegend/);
 
   assert.match(
     calCss,
     /\.calendarLegend\s*\{[\s\S]*?background-color:\s*var\(--background-level-2\)[\s\S]*?pointer-events:\s*none;/
   );
+  assert.match(calCss, /\.mobileLegend\s*\{\s*display:\s*none;\s*\}/);
+  assert.match(calCss, /\.desktopLegend\s*\{\s*display:\s*block;\s*\}/);
 });
